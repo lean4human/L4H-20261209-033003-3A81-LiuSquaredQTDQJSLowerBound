@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-033003-3A81-LiuSquaredQTDQJSLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho$ and $\\sigma$ be density matrices on the same finite-dimensional complex Hilbert space. Write $\\Delta=\\rho-\\sigma$ and $A=\\rho+\\sigma$. The unmeasured quantum triangular discrimination is\n$$\n\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}(\\Delta A^{-1/2}\\Delta A^{-1/2}).\n$$\nFor the von Neumann entropy in bits, $S_2(\\tau)=-\\operatorname{Tr}(\\tau\\log_2\\tau)$, define\n$$\n\\operatorname{QJS}_2(\\rho,\\sigma)=S_2\\!\\left(\\tfrac{\\rho+\\sigma}{2}\\right)-\\tfrac{S_2(\\rho)+S_2(\\sigma)}{2}.\n$$\nDoes $\\operatorname{QTD}(\\rho,\\sigma)^2\\le \\operatorname{QJS}_2(\\rho,\\sigma)$ hold for every such pair in every finite dimension?",
+          "title": "Liu’s conjectured squared lower bound for quantum Jensen–Shannon divergence",
+          "value": "This asks whether the square of unmeasured quantum triangular discrimination gives a coefficient-one bound on the entropy gained by averaging any two quantum states, measured in bits. The assertion applies to commuting and noncommuting states and can already be tested on binary distributions embedded as diagonal matrices."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 和 $\\sigma$ 是同一个有限维复 Hilbert 空间上的密度矩阵。记 $\\Delta=\\rho-\\sigma$、$A=\\rho+\\sigma$。未测量的量子三角判别定义为\n$$\n\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}(\\Delta A^{-1/2}\\Delta A^{-1/2}).\n$$\n以 $S_2(\\tau)=-\\operatorname{Tr}(\\tau\\log_2\\tau)$ 表示以比特为单位的 von Neumann 熵，定义\n$$\n\\operatorname{QJS}_2(\\rho,\\sigma)=S_2\\!\\left(\\tfrac{\\rho+\\sigma}{2}\\right)-\\tfrac{S_2(\\rho)+S_2(\\sigma)}{2}.\n$$\n对每个有限维数和每一对这样的量子态，是否都有 $\\operatorname{QTD}(\\rho,\\sigma)^2\\le \\operatorname{QJS}_2(\\rho,\\sigma)$？",
+          "title": "Liu 关于量子 Jensen–Shannon 散度的量子三角判别平方下界猜想",
+          "value": "本题检验未测量的量子三角判别平方能否以系数 1 下界任意两态取平均时产生的熵增量，熵以比特计。命题同时涵盖可交换态与不可交换态，并可用嵌入对角矩阵的二元分布来检验。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yupan Liu"
+        ],
+        "locator": "arXiv:2303.01952v5, §1.3, “Improved inequalities on the quantum triangular discrimination”, printed p. 7 (PDF p. 9), first inequality. Repeated in §4.1, Remark 4.6, footnote 27, printed p. 20 (PDF p. 22). QTD is Definition 3.1 and QJS₂ follows Definition 2.10 with base-2 logarithms.",
+        "path": "README.md",
+        "prior_credit": "Liu’s Theorem 3.4 proves the factor-½ lower bound for natural-log QJS. TrureTuring’s QuantumTriangularJensenShannonRefutation.result at 150fa8326d7ceb83d193426db10090878718f520 refutes the proposed coefficient-one lower bound for base-2 QJS using a full-rank commuting qubit pair.",
+        "revision": "e59978156e28ddb47649cb2a24950d4fb4a3fcad",
+        "sha256": "0242611f8de06ac68d9174db980ef2f889e0d0ef31639bf5367e90b551375ac9"
+      },
+      "state": "preparing",
+      "target_digest": "7f3c375cb2408d2f8901926c4ac67ac4d64ea1e3fd81f768de86ebda197592f1"
+    }
+  }
 }
