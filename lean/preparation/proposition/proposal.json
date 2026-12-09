@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\rho$ and $\\sigma$ be density matrices on the same finite-dimensional complex Hilbert space.",
+      "id": "density-matrix-domain",
+      "lean_fragment": "def liuIsState {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}(\\Delta A^{-1/2}\\Delta A^{-1/2}).",
+      "id": "unmeasured-qtd",
+      "lean_fragment": "noncomputable def liuQTD {n : ℕ} (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  let inverseSqrt := cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) (ρ + σ)\n  (1 / 2 : ℝ) * (Matrix.trace ((ρ - σ) * inverseSqrt * (ρ - σ) * inverseSqrt)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{QJS}_2(\\rho,\\sigma)=S_2\\!\\left(\\tfrac{\\rho+\\sigma}{2}\\right)-\\tfrac{S_2(\\rho)+S_2(\\sigma)}{2}.",
+      "id": "base-two-qjs",
+      "lean_fragment": "noncomputable def liuVonNeumann2 {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -(Matrix.trace (cfc (fun x : ℝ => x * Real.logb 2 x) ρ)).re\n\n/-- The base-2 version of Definition 2.10 in arXiv:2303.01952v5. -/\nnoncomputable def liuQJS2 {n : ℕ} (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  liuVonNeumann2 ((1 / 2 : ℂ) • (ρ + σ)) - (liuVonNeumann2 ρ + liuVonNeumann2 σ) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\operatorname{QTD}(\\rho,\\sigma)^2\\le \\operatorname{QJS}_2(\\rho,\\sigma)$ hold for every such pair in every finite dimension?",
+      "id": "universal-squared-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ρ σ : Matrix (Fin n) (Fin n) ℂ),\n    liuIsState ρ → liuIsState σ → liuQTD ρ σ ^ 2 ≤ liuQJS2 ρ σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e59978156e28ddb47649cb2a24950d4fb4a3fcad",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the proposed coefficient-one lower inequality for arbitrary finite-dimensional density matrices, using von Neumann entropy in bits and the support inverse square root.",
+      "credit": "Yupan Liu proposed the inequality in §1.3, already present on page 5 of arXiv:2303.01952v1 (3 March 2023). The journal version (DOI 10.1007/s00037-025-00273-8) retains it in §1.3, page 13, and footnote 27, page 39. Theorem 3.4 in both v5 and the journal proves QTD²/2 ≤ QJS with natural-log QJS. TrureTuring’s pinned result refutes the coefficient-one bit-normalized lower bound.",
+      "motivation": "Liu’s state-testing paper asks for sharper inequalities relating unmeasured quantum triangular discrimination to the entropy gained by averaging two states.",
+      "statement": "Let $\\rho$ and $\\sigma$ be density matrices on the same finite-dimensional complex Hilbert space. Write $\\Delta=\\rho-\\sigma$ and $A=\\rho+\\sigma$. The unmeasured quantum triangular discrimination is\n$$\n\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}(\\Delta A^{-1/2}\\Delta A^{-1/2}).\n$$\nFor the von Neumann entropy in bits, $S_2(\\tau)=-\\operatorname{Tr}(\\tau\\log_2\\tau)$, define\n$$\n\\operatorname{QJS}_2(\\rho,\\sigma)=S_2\\!\\left(\\tfrac{\\rho+\\sigma}{2}\\right)-\\tfrac{S_2(\\rho)+S_2(\\sigma)}{2}.\n$$\nDoes $\\operatorname{QTD}(\\rho,\\sigma)^2\\le \\operatorname{QJS}_2(\\rho,\\sigma)$ hold for every such pair in every finite dimension?",
+      "title": "Liu’s conjectured squared lower bound for quantum Jensen–Shannon divergence"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画系数为 1 的平方下界，涵盖共同有限维复空间上的任意两态，采用以比特计的 von Neumann 熵和支撑上的逆平方根。",
+      "credit": "Yupan Liu 在 arXiv:2303.01952v1 第 1.3 节第 5 页已提出该下界。v5 第 1.3 节和脚注 27 及期刊版第 13、39 页保留该断言。Liu 的定理 3.4 给出自然对数下的系数 1/2 下界。TrureTuring 的固定 Lean 声明给出系数 1、以比特计的下界的反例。",
+      "motivation": "Liu 在量子态检验的研究中提出了更强的不等式，用以比较未测量的量子三角判别与两态取平均时的熵增。",
+      "statement": "设 $\\rho$ 和 $\\sigma$ 是同一个有限维复 Hilbert 空间上的密度矩阵。记 $\\Delta=\\rho-\\sigma$、$A=\\rho+\\sigma$。未测量的量子三角判别定义为\n$$\n\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}(\\Delta A^{-1/2}\\Delta A^{-1/2}).\n$$\n以 $S_2(\\tau)=-\\operatorname{Tr}(\\tau\\log_2\\tau)$ 表示以比特为单位的 von Neumann 熵，定义\n$$\n\\operatorname{QJS}_2(\\rho,\\sigma)=S_2\\!\\left(\\tfrac{\\rho+\\sigma}{2}\\right)-\\tfrac{S_2(\\rho)+S_2(\\sigma)}{2}.\n$$\n对每个有限维数和每一对这样的量子态，是否都有 $\\operatorname{QTD}(\\rho,\\sigma)^2\\le \\operatorname{QJS}_2(\\rho,\\sigma)$？",
+      "title": "Liu 关于量子 Jensen–Shannon 散度的量子三角判别平方下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-033003-3A81-LiuSquaredQTDQJSLowerBound",
+  "review_scope": {
+    "boundary_cases": "Rank-deficient states are included. In dimension zero the trace is zero, so the implication has no state inputs. The one-dimensional state is the scalar matrix [1]. The spectral function is zero at zero by the real-power convention. A vector in the kernel of the positive sum is in the kernel of both states, so extending the support inverse by zero preserves the trace expression. Finite spectra admit the required continuity on their spectrum. The product x log₂ x at zero is zero. The half-sum remains positive semidefinite with trace one, including when its support is proper.",
+    "correspondence": {
+      "conclusion": "QTD(ρ,σ)² ≤ QJS₂(ρ,σ) for every pair of density matrices on the same finite-dimensional complex space.",
+      "correspondence": "The state predicate, ordered matrix trace, bit entropy and final inequality agree in the frozen manuscript and Target.lean. Spectral calculus commutes with unitary changes of orthonormal basis and the trace is unitary invariant.",
+      "definitions": "The real spectral function x ↦ x^(−1/2) produces the inverse square root of ρ+σ on its support. The expression keeps the two alternating copies of ρ−σ and the factor 1/2. The real part preserves the trace because conjugation gives Tr(BΔBΔ) with B and Δ Hermitian, which equals Tr(ΔBΔB) by cyclicity. Spectral calculus applies x log₂ x to the eigenvalues of each density matrix. Taking the negative real trace gives entropy in bits. The entropy of the half-sum is reduced by half the sum of the input entropies.",
+      "hypotheses": "Each matrix is positive semidefinite and has trace one. PosSemidef entails Hermiticity, including when the matrix has zero eigenvalues.",
+      "reviewer": "site-review-qtmihi-l0Qc6UycJGjb7tDyJyye-2zwRbmjS19JWyvo",
+      "scope": "The two-state lower inequality is the first inequality in Liu’s display. The bit-normalized upper inequality and the three-state square-root triangle inequality have their own propositions.",
+      "source_statement": "Liu’s arXiv:2303.01952v5 §1.3, printed page 7, proposes QTD² ≤ QJS₂ ≤ QTD for any two states. The frozen proposition records the lower inequality as a universal assertion. Footnote 27 to Remark 4.6 repeats it on printed page 20."
+    },
+    "dependencies": "Liu’s arXiv v5 §§2.2 and 3 supply the definitions. The target uses the topic’s pinned Mathlib matrix and logarithm modules.",
+    "domains": "For each finite dimension, the pair consists of arbitrary matrices on the same complex space. An orthonormal basis identifies that space with ℂ indexed by Fin n.",
+    "nonvacuity": "For every n ≥ 1 the matrix I/n is an admissible state. The source inequality applies to two distinct full-rank states already in dimension two.",
+    "preparer": "site-publication-e59978156e28ddb47649cb2a24950d4fb4a3fcad",
+    "reviewer": "site-review-qtmihi-l0Qc6UycJGjb7tDyJyye-2zwRbmjS19JWyvo",
+    "source_sha256": "0242611f8de06ac68d9174db980ef2f889e0d0ef31639bf5367e90b551375ac9",
+    "target_digest": "7f3c375cb2408d2f8901926c4ac67ac4d64ea1e3fd81f768de86ebda197592f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yupan Liu"
+    ],
+    "locator": "arXiv:2303.01952v5, §1.3, “Improved inequalities on the quantum triangular discrimination”, printed p. 7 (PDF p. 9), first inequality. Repeated in §4.1, Remark 4.6, footnote 27, printed p. 20 (PDF p. 22). QTD is Definition 3.1 and QJS₂ follows Definition 2.10 with base-2 logarithms.",
+    "path": "README.md",
+    "prior_credit": "Liu’s Theorem 3.4 proves the factor-½ lower bound for natural-log QJS. TrureTuring’s QuantumTriangularJensenShannonRefutation.result at 150fa8326d7ceb83d193426db10090878718f520 refutes the proposed coefficient-one lower bound for base-2 QJS using a full-rank commuting qubit pair.",
+    "revision": "e59978156e28ddb47649cb2a24950d4fb4a3fcad",
+    "sha256": "0242611f8de06ac68d9174db980ef2f889e0d0ef31639bf5367e90b551375ac9"
+  },
+  "source_digest": "0242611f8de06ac68d9174db980ef2f889e0d0ef31639bf5367e90b551375ac9",
+  "sources": {
+    "README.md": {
+      "sha256": "0242611f8de06ac68d9174db980ef2f889e0d0ef31639bf5367e90b551375ac9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Log.Base\n\nopen scoped ComplexOrder\n\n/-- Density matrices on a common finite-dimensional complex Hilbert space. -/\ndef liuIsState {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- Von Neumann entropy in bits, with the zero eigenvalues contributing zero. -/\nnoncomputable def liuVonNeumann2 {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -(Matrix.trace (cfc (fun x : ℝ => x * Real.logb 2 x) ρ)).re\n\n/-- The base-2 version of Definition 2.10 in arXiv:2303.01952v5. -/\nnoncomputable def liuQJS2 {n : ℕ} (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  liuVonNeumann2 ((1 / 2 : ℂ) • (ρ + σ)) - (liuVonNeumann2 ρ + liuVonNeumann2 σ) / 2\n\n/-- Definition 3.1 in arXiv:2303.01952v5. The inverse square root is zero on the kernel. -/\nnoncomputable def liuQTD {n : ℕ} (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  let inverseSqrt := cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) (ρ + σ)\n  (1 / 2 : ℝ) * (Matrix.trace ((ρ - σ) * inverseSqrt * (ρ - σ) * inverseSqrt)).re\n\n/-- The lower inequality proposed in §1.3 and repeated in footnote 27. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ρ σ : Matrix (Fin n) (Fin n) ℂ),\n    liuIsState ρ → liuIsState σ → liuQTD ρ σ ^ 2 ≤ liuQJS2 ρ σ\n",
+    "state": "preparing",
+    "target_digest": "7f3c375cb2408d2f8901926c4ac67ac4d64ea1e3fd81f768de86ebda197592f1"
+  },
+  "target_id": "proposition"
+}
