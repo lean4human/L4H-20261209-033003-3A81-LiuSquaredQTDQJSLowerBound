@@ -24,6 +24,30 @@
           "value": "本题检验未测量的量子三角判别平方能否以系数 1 下界任意两态取平均时产生的熵增量，熵以比特计。命题同时涵盖可交换态与不可交换态，并可用嵌入对角矩阵的二元分布来检验。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank-deficient states are included. In dimension zero the trace is zero, so the implication has no state inputs. The one-dimensional state is the scalar matrix [1]. The spectral function is zero at zero by the real-power convention. A vector in the kernel of the positive sum is in the kernel of both states, so extending the support inverse by zero preserves the trace expression. Finite spectra admit the required continuity on their spectrum. The product x log₂ x at zero is zero. The half-sum remains positive semidefinite with trace one, including when its support is proper.",
+        "correspondence": {
+          "conclusion": "QTD(ρ,σ)² ≤ QJS₂(ρ,σ) for every pair of density matrices on the same finite-dimensional complex space.",
+          "correspondence": "The state predicate, ordered matrix trace, bit entropy and final inequality agree in the frozen manuscript and Target.lean. Spectral calculus commutes with unitary changes of orthonormal basis and the trace is unitary invariant.",
+          "definitions": "The real spectral function x ↦ x^(−1/2) produces the inverse square root of ρ+σ on its support. The expression keeps the two alternating copies of ρ−σ and the factor 1/2. The real part preserves the trace because conjugation gives Tr(BΔBΔ) with B and Δ Hermitian, which equals Tr(ΔBΔB) by cyclicity. Spectral calculus applies x log₂ x to the eigenvalues of each density matrix. Taking the negative real trace gives entropy in bits. The entropy of the half-sum is reduced by half the sum of the input entropies.",
+          "hypotheses": "Each matrix is positive semidefinite and has trace one. PosSemidef entails Hermiticity, including when the matrix has zero eigenvalues.",
+          "reviewer": "site-review-qtmihi-l0Qc6UycJGjb7tDyJyye-2zwRbmjS19JWyvo",
+          "scope": "The two-state lower inequality is the first inequality in Liu’s display. The bit-normalized upper inequality and the three-state square-root triangle inequality have their own propositions.",
+          "source_statement": "Liu’s arXiv:2303.01952v5 §1.3, printed page 7, proposes QTD² ≤ QJS₂ ≤ QTD for any two states. The frozen proposition records the lower inequality as a universal assertion. Footnote 27 to Remark 4.6 repeats it on printed page 20."
+        },
+        "dependencies": "Liu’s arXiv v5 §§2.2 and 3 supply the definitions. The target uses the topic’s pinned Mathlib matrix and logarithm modules.",
+        "domains": "For each finite dimension, the pair consists of arbitrary matrices on the same complex space. An orthonormal basis identifies that space with ℂ indexed by Fin n.",
+        "evidence": {
+          "audit_sha256": "cff7e1689e0a664b92ad46fde726b8060f98d99ee188bd7bf5be8a9ade7169f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de811b05ccacd5aed7637ab323583e00dd23536c701801a10ab33d6d5455a901"
+        },
+        "nonvacuity": "For every n ≥ 1 the matrix I/n is an admissible state. The source inequality applies to two distinct full-rank states already in dimension two.",
+        "preparer": "site-publication-e59978156e28ddb47649cb2a24950d4fb4a3fcad",
+        "reviewer": "site-review-qtmihi-l0Qc6UycJGjb7tDyJyye-2zwRbmjS19JWyvo",
+        "source_sha256": "0242611f8de06ac68d9174db980ef2f889e0d0ef31639bf5367e90b551375ac9",
+        "target_digest": "7f3c375cb2408d2f8901926c4ac67ac4d64ea1e3fd81f768de86ebda197592f1"
+      },
       "source": {
         "authors": [
           "Yupan Liu"
@@ -34,7 +58,7 @@
         "revision": "e59978156e28ddb47649cb2a24950d4fb4a3fcad",
         "sha256": "0242611f8de06ac68d9174db980ef2f889e0d0ef31639bf5367e90b551375ac9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f3c375cb2408d2f8901926c4ac67ac4d64ea1e3fd81f768de86ebda197592f1"
     }
   }
